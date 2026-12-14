@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eren &amp; Mikasa — Flight to 2030 ✈️</title>
-<meta name="description" content="All aboard the flight to our wedding year. Do you know us? 10 questions, one plane, one seat.">
+<meta name="description" content="All aboard the flight to our wedding year. Do you know us? 9 questions, one plane, one seat.">
 <meta name="theme-color" content="#0d1130">
 <meta property="og:title" content="Eren &amp; Mikasa — Flight to 2030 ✈️">
-<meta property="og:description" content="Do you know us? 10 questions on the flight to 2030.">
+<meta property="og:description" content="Do you know us? 9 questions on the flight to 2030.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +147,40 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
 .opt.reveal-correct{border-color:var(--correct);background:rgba(61,220,151,.14)}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
 .feedback{min-height:26px;font-family:'Baloo 2';font-weight:700;font-size:14px;color:rgba(255,248,236,.85);text-align:center;margin-top:12px;letter-spacing:.02em}
+/* ---------- EREN & MIKASA CHARACTERS ---------- */
+.stage{position:relative;width:100%;max-width:480px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px;margin:-4px 0 -4px}
+.char{position:relative;width:96px;transition:transform .35s ease;z-index:1}
+.char svg{display:block;width:100%;height:auto;overflow:visible}
+.char .eyes-happy,.char .eyes-sad,.char .mouth-happy,.char .mouth-sad,.char .blush,.char .sweat{display:none}
+.char.react-happy .eyes-open,.char.react-happy .mouth-idle{display:none}
+.char.react-happy .eyes-happy,.char.react-happy .mouth-happy,.char.react-happy .blush{display:block}
+.char.react-sad .eyes-open,.char.react-sad .mouth-idle{display:none}
+.char.react-sad .eyes-sad,.char.react-sad .mouth-sad,.char.react-sad .sweat{display:block}
+.arm{transform-box:fill-box;transform-origin:50% 12%;transition:transform .35s ease}
+.char.react-happy .arm-l{transform:rotate(-150deg)}
+.char.react-happy .arm-r{transform:rotate(150deg)}
+.char.react-sad .arm-l{transform:rotate(16deg)}
+.char.react-sad .arm-r{transform:rotate(-16deg)}
+.char-mikasa.react-happy{transform:translate(18px,0)}
+.char-eren.react-happy{transform:translate(-18px,0)}
+.char-mikasa.react-sad{transform:translate(-6px,2px) rotate(-3deg)}
+.char-eren.react-sad{transform:translate(6px,2px) rotate(3deg)}
+.char.react-happy svg{animation:hop .62s ease 2}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-15px)}65%{transform:translateY(0)}82%{transform:translateY(-5px)}}
+.name-tag{text-align:center;font-family:'Baloo 2';font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,236,.6);margin-top:2px;transition:color .3s}
+.char.react-happy .name-tag{color:var(--gold)}
+.reaction-bubble{position:absolute;left:50%;top:-12px;transform:translate(-50%,6px) scale(.8);opacity:0;pointer-events:none;z-index:2;
+  background:rgba(20,25,56,.95);border:1px solid var(--panel-line);color:var(--cream);white-space:nowrap;
+  font-family:'Baloo 2';font-weight:700;font-size:12.5px;padding:7px 14px;border-radius:100px;
+  transition:opacity .25s,transform .25s;max-width:98%}
+.reaction-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.reaction-bubble.good{border-color:rgba(255,215,106,.55);color:#ffe9a8;box-shadow:0 0 18px rgba(255,215,106,.25)}
+.reaction-bubble.bad{border-color:rgba(255,93,115,.5);color:#ffc4cd;box-shadow:0 0 18px rgba(255,93,115,.2)}
+.burst{position:absolute;left:50%;top:6px;width:0;height:0;pointer-events:none;z-index:3}
+.burst span{position:absolute;left:0;top:0;font-size:17px;opacity:0;animation:burst 1.15s ease-out forwards}
+@keyframes burst{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--bx,0),-62px) scale(1.25)}}
+@media (max-height:700px){.char{width:72px}.reaction-bubble{font-size:11px;top:-10px}.name-tag{font-size:9px}}
+@media (max-width:380px){.char{width:80px}}
 /* ---------- RESULT ---------- */
 .result-head{font-family:'Baloo 2';font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.05;
   background:linear-gradient(180deg,#fff 15%,var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -233,7 +267,7 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
     <div class="badge"><span class="dot"></span>Eren &amp; Mikasa Airways</div>
     <h1 class="game-title">Eren &amp;<br>Mikasa</h1>
     <div class="title-sub">Flight to 2030</div>
-    <p class="tagline">All aboard the flight to their wedding year ✨<br>Ten questions. One plane. <b>Will you know them?</b></p>
+    <p class="tagline">All aboard the flight to their wedding year ✨<br>Nine questions. One plane. <b>Will you know them?</b></p>
     <div class="ticket">
       <div class="ticket-head"><span class="airline">Eren &amp; Mikasa Airways</span><span class="flight-no">EM · 2030</span></div>
       <div class="barcode" aria-hidden="true"></div>
@@ -247,14 +281,79 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
     <label class="fld" for="nameInput">Your name (passenger)</label>
     <input class="name-input" id="nameInput" type="text" maxlength="20" placeholder="e.g. Ahmed" autocomplete="off">
     <button class="btn big" id="startBtn">Board the plane ✈️</button>
-    <p class="hint">10 questions · Eren &amp; Mikasa · the flight to their wedding year</p>
+    <p class="hint">9 questions · Eren &amp; Mikasa · the flight to their wedding year</p>
   </section>
 
   <!-- ============ QUIZ ============ -->
   <section class="screen" id="screen-quiz">
     <div class="topbar">
-      <span class="q-counter" id="qCounter">Question 1/10</span>
+      <span class="q-counter" id="qCounter">Question 1/9</span>
       <span class="score-pill" id="scorePill">❤️ 0</span>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="char char-mikasa" id="charMikasa">
+        <svg viewBox="0 0 120 150">
+          <path d="M22 60 C14 14 106 14 98 60 L101 112 C101 121 89 122 86 113 L82 68 L38 68 L34 113 C31 122 19 121 19 112 Z" fill="#241722"/>
+          <path d="M33 150 L36 112 C37 101 83 101 84 112 L87 150 Z" fill="#ff6f9c"/>
+          <path d="M36 117 C48 127 72 127 84 117 L84 128 C70 137 50 137 36 128 Z" fill="#d63b57"/>
+          <rect x="52" y="80" width="16" height="14" rx="6" fill="#f2bd93"/>
+          <ellipse cx="60" cy="55" rx="25" ry="24" fill="#f6c9a0"/>
+          <path d="M35 51 C33 28 87 28 85 51 C78 43 73 50 65 45 C57 40 46 46 41 44 C38 49 37 50 35 51 Z" fill="#241722"/>
+          <path d="M35 49 C30 66 32 80 37 90 C41 77 42 62 42 51 Z" fill="#241722"/>
+          <path d="M85 49 C90 66 88 80 83 90 C79 77 78 62 78 51 Z" fill="#241722"/>
+          <path d="M44 47 q6 -3 12 0" stroke="#241722" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M64 47 q6 -3 12 0" stroke="#241722" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <g class="eyes-open">
+            <circle cx="48" cy="55" r="2.7" fill="#241722"/><circle cx="72" cy="55" r="2.7" fill="#241722"/>
+            <circle cx="49" cy="54" r=".9" fill="#fff"/><circle cx="73" cy="54" r=".9" fill="#fff"/>
+          </g>
+          <g class="eyes-happy" stroke="#241722" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M42 56 q6 -6 12 0"/><path d="M66 56 q6 -6 12 0"/>
+          </g>
+          <g class="eyes-sad" stroke="#241722" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <path d="M42 57 q6 4.5 12 0"/><path d="M66 57 q6 4.5 12 0"/>
+          </g>
+          <g class="blush" fill="#ff9eb4" opacity=".85"><ellipse cx="41" cy="64" rx="3.6" ry="2.2"/><ellipse cx="79" cy="64" rx="3.6" ry="2.2"/></g>
+          <path class="mouth-idle" d="M53 71 q7 3 14 0" stroke="#a8524a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path class="mouth-happy" d="M49 68 Q60 82 71 68 Z" fill="#6e2a33"/>
+          <path class="mouth-sad" d="M52 74 q8 -6 16 0" stroke="#a8524a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path class="sweat" d="M90 40 c3.4 5 3.4 8.4 0 9.6 c-3.4 -1.2 -3.4 -4.6 0 -9.6 Z" fill="#8fd8ff"/>
+          <g class="arm arm-l"><path d="M36 112 C25 116 19 129 22 140 C27 143 35 139 38 128 Z" fill="#ff6f9c"/><circle cx="24.5" cy="138" r="5.2" fill="#f6c9a0"/></g>
+          <g class="arm arm-r"><path d="M84 112 C95 116 101 129 98 140 C93 143 85 139 82 128 Z" fill="#ff6f9c"/><circle cx="95.5" cy="138" r="5.2" fill="#f6c9a0"/></g>
+        </svg>
+        <div class="name-tag">Mikasa</div>
+      </div>
+      <div class="burst" id="burst"></div>
+      <div class="reaction-bubble" id="reactionBubble"></div>
+      <div class="char char-eren" id="charEren">
+        <svg viewBox="0 0 120 150">
+          <path d="M33 150 L36 112 C37 101 83 101 84 112 L87 150 Z" fill="#2f6f5e"/>
+          <path d="M45 109 L60 119 L75 109" stroke="#ffd76a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="52" y="80" width="16" height="14" rx="6" fill="#eec39a"/>
+          <ellipse cx="60" cy="56" rx="24" ry="23" fill="#f2c49c"/>
+          <path d="M35 50 C31 26 89 26 85 50 L79 42 L74 51 L64 41 L54 50 L45 41 L40 51 Z" fill="#33231a"/>
+          <path d="M43 46 q7 -3.5 13 0" stroke="#33231a" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+          <path d="M64 46 q7 -3.5 13 0" stroke="#33231a" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+          <g class="eyes-open">
+            <circle cx="48" cy="55" r="2.7" fill="#241722"/><circle cx="72" cy="55" r="2.7" fill="#241722"/>
+            <circle cx="49" cy="54" r=".9" fill="#fff"/><circle cx="73" cy="54" r=".9" fill="#fff"/>
+          </g>
+          <g class="eyes-happy" stroke="#241722" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M42 56 q6 -6 12 0"/><path d="M66 56 q6 -6 12 0"/>
+          </g>
+          <g class="eyes-sad" stroke="#241722" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <path d="M42 57 q6 4.5 12 0"/><path d="M66 57 q6 4.5 12 0"/>
+          </g>
+          <g class="blush" fill="#ff9eb4" opacity=".85"><ellipse cx="41" cy="65" rx="3.6" ry="2.2"/><ellipse cx="79" cy="65" rx="3.6" ry="2.2"/></g>
+          <path class="mouth-idle" d="M53 71 q7 3 14 0" stroke="#96504a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path class="mouth-happy" d="M49 68 Q60 82 71 68 Z" fill="#6e2a33"/>
+          <path class="mouth-sad" d="M52 74 q8 -6 16 0" stroke="#96504a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path class="sweat" d="M90 41 c3.4 5 3.4 8.4 0 9.6 c-3.4 -1.2 -3.4 -4.6 0 -9.6 Z" fill="#8fd8ff"/>
+          <g class="arm arm-l"><path d="M36 112 C25 116 19 129 22 140 C27 143 35 139 38 128 Z" fill="#2f6f5e"/><circle cx="24.5" cy="138" r="5.2" fill="#f2c49c"/></g>
+          <g class="arm arm-r"><path d="M84 112 C95 116 101 129 98 140 C93 143 85 139 82 128 Z" fill="#2f6f5e"/><circle cx="95.5" cy="138" r="5.2" fill="#f2c49c"/></g>
+        </svg>
+        <div class="name-tag">Eren</div>
+      </div>
     </div>
     <div class="board">
       <div class="q-text" id="qText"></div>
@@ -272,8 +371,8 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
     <div class="class-badge" id="classBadge">First Class 💍</div>
     <p class="result-line" id="resultLine"></p>
     <div class="stats-row">
-      <div class="stat"><div class="v" id="statScore">0/10</div><div class="k">Score</div></div>
-      <div class="stat"><div class="v" id="statBest">0/10</div><div class="k">Best</div></div>
+      <div class="stat"><div class="v" id="statScore">0/9</div><div class="k">Score</div></div>
+      <div class="stat"><div class="v" id="statBest">0/9</div><div class="k">Best</div></div>
       <div class="stat"><div class="v">2030</div><div class="k">Wedding year</div></div>
     </div>
     <div class="ticket">
@@ -296,7 +395,6 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
 <script>
 (function(){
 "use strict";
-const TOTAL = 10;
 const QUESTIONS = [
   { q: "Where did Eren & Mikasa spend their unforgettable day together? 🐘",
     options: ["Aïn Sebaâ Zoo, Casablanca", "Dream Village, Mohammedia", "Morocco Mall", "Corniche sunset"],
@@ -310,9 +408,6 @@ const QUESTIONS = [
   { q: "Where did Mikasa rest her head during the day? 🤗",
     options: ["On Eren's shoulder", "On a bench", "On the zoo map", "On a giraffe for the laugh"],
     correct: 0, note: "Her head on his shoulder, cuddling him." },
-  { q: "What was their lunch at the zoo? 🍕",
-    options: ["Two pizzas, cola & crêpes", "Couscous & salad", "Sushi", "Seffa"],
-    correct: 0, note: "Two pizzas, cola & crêpes. 🍕" },
   { q: "Which two dishes does Mikasa love most? 🩷",
     options: ["Seffa & crêpes", "Pizza & burgers", "Sushi & tacos", "Harira & msemen"],
     correct: 0, note: "Seffa & crêpes 🫓" },
@@ -329,9 +424,10 @@ const QUESTIONS = [
     options: ["2030", "2027", "2035", "Next summer"],
     correct: 0, note: "2030 — the wedding year. 💍" }
 ];
+const TOTAL = QUESTIONS.length;
 
 const TIERS = [
-  { min: 10, class: "First Class", seat: "1A", head: "First-class traveler!",
+  { min: 9, class: "First Class", seat: "1A", head: "First-class traveler!",
     line: "You truly know them 💍. Flying beside Mikasa at your wedding — that\u2019s the seat for you." },
   { min: 7, class: "Business Class", seat: "7C", head: "Business-class courage!",
     line: "Great knowledge ✨. Window seat, great view — but Eren\u2019s still the one who packed the bags." },
@@ -443,10 +539,62 @@ $("startBtn").addEventListener("click", ()=>{
   movePlane(0.002);
 });
 
+/* ---------- EREN & MIKASA REACTIONS ---------- */
+const CORRECT_LINES = [
+  "🤗 Mikasa hugs Eren tight!",
+  "💕 Mikasa: “That’s my love!”",
+  "😍 Eren laughs & lifts Mikasa up!",
+  "🎉 Mikasa: “Yesss!” — Eren cheers!",
+  "🥰 They both beam at each other"
+];
+const WRONG_LINES = [
+  "😅 Mikasa pouts…",
+  "🫣 Eren scratches his head…",
+  "😬 Mikasa: “Really?!”",
+  "🙈 Eren just can’t watch…",
+  "💦 Mikasa facepalms"
+];
+const pickLine = arr => arr[Math.floor(Math.random() * arr.length)];
+let reactTimer = null;
+function react(kind){
+  const m = $("charMikasa"), e = $("charEren");
+  if (!m || !e) return;
+  const cls = kind === "correct" ? "react-happy" : "react-sad";
+  [m, e].forEach(c => { c.classList.remove("react-happy", "react-sad"); void c.offsetWidth; c.classList.add(cls); });
+  const bubble = $("reactionBubble");
+  bubble.textContent = pickLine(kind === "correct" ? CORRECT_LINES : WRONG_LINES);
+  bubble.className = "reaction-bubble show " + (kind === "correct" ? "good" : "bad");
+  if (kind === "correct") spawnBurst();
+  clearTimeout(reactTimer);
+  reactTimer = setTimeout(clearReactions, 1750);
+}
+function clearReactions(){
+  ["charMikasa", "charEren"].forEach(id => { const el = $(id); if (el) el.classList.remove("react-happy", "react-sad"); });
+  const b = $("reactionBubble"); if (b) b.className = "reaction-bubble";
+  const burst = $("burst"); if (burst) burst.innerHTML = "";
+}
+function spawnBurst(){
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
+  const box = $("burst"); if (!box) return;
+  box.innerHTML = "";
+  const emojis = ["❤️","💕","💗","💖","✨"];
+  for (let i = 0; i < 12; i++){
+    const s = document.createElement("span");
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.setProperty("--bx", ((Math.random() * 2 - 1) * 90).toFixed(0) + "px");
+    s.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
+    s.style.fontSize = (13 + Math.random() * 12).toFixed(0) + "px";
+    box.appendChild(s);
+  }
+  setTimeout(()=>{ box.innerHTML = ""; }, 1500);
+}
+
 /* ---------- QUIZ ---------- */
 function renderQuestion(){
   const Q = QUESTIONS[state.idx];
   state.answered = false;
+  clearReactions();
   $("qCounter").textContent = `Question ${state.idx+1}/${TOTAL}`;
   $("scorePill").textContent = `❤️ ${state.score}`;
   $("qText").textContent = Q.q;
@@ -494,6 +642,7 @@ function pick(i){
     sfx("wrong");
     $("feedback").innerHTML = `❌ The right answer: <b>${escapeHtml(Q.options[Q.correct])}</b>`;
   }
+  react(correct ? "correct" : "wrong");
   $("scorePill").textContent = `❤️ ${state.score}`;
   $("feedback").classList.add("show");
   setTimeout(()=>{
