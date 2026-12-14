@@ -147,28 +147,16 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
 .opt.reveal-correct{border-color:var(--correct);background:rgba(61,220,151,.14)}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
 .feedback{min-height:26px;font-family:'Baloo 2';font-weight:700;font-size:14px;color:rgba(255,248,236,.85);text-align:center;margin-top:12px;letter-spacing:.02em}
-/* ---------- EREN & MIKASA CHARACTERS ---------- */
-.stage{position:relative;width:100%;max-width:480px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px;margin:-4px 0 -4px}
-.char{position:relative;width:96px;transition:transform .35s ease;z-index:1}
-.char svg{display:block;width:100%;height:auto;overflow:visible}
-.char .eyes-happy,.char .eyes-sad,.char .mouth-happy,.char .mouth-sad,.char .blush,.char .sweat{display:none}
-.char.react-happy .eyes-open,.char.react-happy .mouth-idle{display:none}
-.char.react-happy .eyes-happy,.char.react-happy .mouth-happy,.char.react-happy .blush{display:block}
-.char.react-sad .eyes-open,.char.react-sad .mouth-idle{display:none}
-.char.react-sad .eyes-sad,.char.react-sad .mouth-sad,.char.react-sad .sweat{display:block}
-.arm{transform-box:fill-box;transform-origin:50% 12%;transition:transform .35s ease}
-.char.react-happy .arm-l{transform:rotate(-150deg)}
-.char.react-happy .arm-r{transform:rotate(150deg)}
-.char.react-sad .arm-l{transform:rotate(16deg)}
-.char.react-sad .arm-r{transform:rotate(-16deg)}
-.char-mikasa.react-happy{transform:translate(18px,0)}
-.char-eren.react-happy{transform:translate(-18px,0)}
-.char-mikasa.react-sad{transform:translate(-6px,2px) rotate(-3deg)}
-.char-eren.react-sad{transform:translate(6px,2px) rotate(3deg)}
-.char.react-happy svg{animation:hop .62s ease 2}
-@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-15px)}65%{transform:translateY(0)}82%{transform:translateY(-5px)}}
-.name-tag{text-align:center;font-family:'Baloo 2';font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,236,.6);margin-top:2px;transition:color .3s}
-.char.react-happy .name-tag{color:var(--gold)}
+/* ---------- EREN & MIKASA 3D STAGE ---------- */
+.stage{position:relative;width:100%;max-width:480px;height:158px;margin:-2px 0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:52px;gap:18px}
+.stage.no3d .stage-fallback{display:flex}
+.stage.no3d canvas,.stage.no3d .reaction-bubble{display:none}
+.name-tag{position:absolute;bottom:2px;font-family:'Baloo 2';font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,236,.65);transition:color .3s;pointer-events:none;z-index:2;transform:translateX(-50%)}
+.name-tag.mikasa{left:22%}
+.name-tag.eren{left:78%}
+.stage.react-happy .name-tag{color:var(--gold)}
 .reaction-bubble{position:absolute;left:50%;top:-12px;transform:translate(-50%,6px) scale(.8);opacity:0;pointer-events:none;z-index:2;
   background:rgba(20,25,56,.95);border:1px solid var(--panel-line);color:var(--cream);white-space:nowrap;
   font-family:'Baloo 2';font-weight:700;font-size:12.5px;padding:7px 14px;border-radius:100px;
@@ -176,11 +164,8 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
 .reaction-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .reaction-bubble.good{border-color:rgba(255,215,106,.55);color:#ffe9a8;box-shadow:0 0 18px rgba(255,215,106,.25)}
 .reaction-bubble.bad{border-color:rgba(255,93,115,.5);color:#ffc4cd;box-shadow:0 0 18px rgba(255,93,115,.2)}
-.burst{position:absolute;left:50%;top:6px;width:0;height:0;pointer-events:none;z-index:3}
-.burst span{position:absolute;left:0;top:0;font-size:17px;opacity:0;animation:burst 1.15s ease-out forwards}
-@keyframes burst{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--bx,0),-62px) scale(1.25)}}
-@media (max-height:700px){.char{width:72px}.reaction-bubble{font-size:11px;top:-10px}.name-tag{font-size:9px}}
-@media (max-width:380px){.char{width:80px}}
+@media (max-height:700px){.stage{height:128px}.reaction-bubble{font-size:11px;top:-10px}.name-tag{font-size:9px}}
+@media (max-width:380px){.stage{height:140px}}
 /* ---------- RESULT ---------- */
 .result-head{font-family:'Baloo 2';font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.05;
   background:linear-gradient(180deg,#fff 15%,var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -291,69 +276,11 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
       <span class="score-pill" id="scorePill">❤️ 0</span>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
-      <div class="char char-mikasa" id="charMikasa">
-        <svg viewBox="0 0 120 150">
-          <path d="M22 60 C14 14 106 14 98 60 L101 112 C101 121 89 122 86 113 L82 68 L38 68 L34 113 C31 122 19 121 19 112 Z" fill="#241722"/>
-          <path d="M33 150 L36 112 C37 101 83 101 84 112 L87 150 Z" fill="#ff6f9c"/>
-          <path d="M36 117 C48 127 72 127 84 117 L84 128 C70 137 50 137 36 128 Z" fill="#d63b57"/>
-          <rect x="51" y="72" width="18" height="34" rx="7" fill="#f2bd93"/>
-          <ellipse cx="60" cy="55" rx="25" ry="24" fill="#f6c9a0"/>
-          <path d="M35 51 C33 28 87 28 85 51 C78 43 73 50 65 45 C57 40 46 46 41 44 C38 49 37 50 35 51 Z" fill="#241722"/>
-          <path d="M35 49 C30 66 32 80 37 90 C41 77 42 62 42 51 Z" fill="#241722"/>
-          <path d="M85 49 C90 66 88 80 83 90 C79 77 78 62 78 51 Z" fill="#241722"/>
-          <path d="M44 47 q6 -3 12 0" stroke="#241722" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M64 47 q6 -3 12 0" stroke="#241722" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <g class="eyes-open">
-            <circle cx="48" cy="55" r="2.7" fill="#241722"/><circle cx="72" cy="55" r="2.7" fill="#241722"/>
-            <circle cx="49" cy="54" r=".9" fill="#fff"/><circle cx="73" cy="54" r=".9" fill="#fff"/>
-          </g>
-          <g class="eyes-happy" stroke="#241722" stroke-width="2.4" fill="none" stroke-linecap="round">
-            <path d="M42 56 q6 -6 12 0"/><path d="M66 56 q6 -6 12 0"/>
-          </g>
-          <g class="eyes-sad" stroke="#241722" stroke-width="2.2" fill="none" stroke-linecap="round">
-            <path d="M42 57 q6 4.5 12 0"/><path d="M66 57 q6 4.5 12 0"/>
-          </g>
-          <g class="blush" fill="#ff9eb4" opacity=".85"><ellipse cx="41" cy="64" rx="3.6" ry="2.2"/><ellipse cx="79" cy="64" rx="3.6" ry="2.2"/></g>
-          <path class="mouth-idle" d="M53 71 q7 3 14 0" stroke="#a8524a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path class="mouth-happy" d="M49 68 Q60 82 71 68 Z" fill="#6e2a33"/>
-          <path class="mouth-sad" d="M52 74 q8 -6 16 0" stroke="#a8524a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path class="sweat" d="M90 40 c3.4 5 3.4 8.4 0 9.6 c-3.4 -1.2 -3.4 -4.6 0 -9.6 Z" fill="#8fd8ff"/>
-          <g class="arm arm-l"><path d="M36 112 C25 116 19 129 22 140 C27 143 35 139 38 128 Z" fill="#ff6f9c"/><circle cx="24.5" cy="138" r="5.2" fill="#f6c9a0"/></g>
-          <g class="arm arm-r"><path d="M84 112 C95 116 101 129 98 140 C93 143 85 139 82 128 Z" fill="#ff6f9c"/><circle cx="95.5" cy="138" r="5.2" fill="#f6c9a0"/></g>
-        </svg>
-        <div class="name-tag">Mikasa</div>
-      </div>
-      <div class="burst" id="burst"></div>
+      <canvas id="stageCanvas"></canvas>
+      <div class="stage-fallback">👰 <span style="font-size:30px">❤️</span> 🤵</div>
+      <div class="name-tag mikasa">Mikasa</div>
       <div class="reaction-bubble" id="reactionBubble"></div>
-      <div class="char char-eren" id="charEren">
-        <svg viewBox="0 0 120 150">
-          <path d="M33 150 L36 112 C37 101 83 101 84 112 L87 150 Z" fill="#2f6f5e"/>
-          <path d="M45 109 L60 119 L75 109" stroke="#ffd76a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="51" y="72" width="18" height="34" rx="7" fill="#eec39a"/>
-          <ellipse cx="60" cy="56" rx="24" ry="23" fill="#f2c49c"/>
-          <path d="M35 50 C31 26 89 26 85 50 L79 42 L74 51 L64 41 L54 50 L45 41 L40 51 Z" fill="#33231a"/>
-          <path d="M43 46 q7 -3.5 13 0" stroke="#33231a" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-          <path d="M64 46 q7 -3.5 13 0" stroke="#33231a" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-          <g class="eyes-open">
-            <circle cx="48" cy="55" r="2.7" fill="#241722"/><circle cx="72" cy="55" r="2.7" fill="#241722"/>
-            <circle cx="49" cy="54" r=".9" fill="#fff"/><circle cx="73" cy="54" r=".9" fill="#fff"/>
-          </g>
-          <g class="eyes-happy" stroke="#241722" stroke-width="2.4" fill="none" stroke-linecap="round">
-            <path d="M42 56 q6 -6 12 0"/><path d="M66 56 q6 -6 12 0"/>
-          </g>
-          <g class="eyes-sad" stroke="#241722" stroke-width="2.2" fill="none" stroke-linecap="round">
-            <path d="M42 57 q6 4.5 12 0"/><path d="M66 57 q6 4.5 12 0"/>
-          </g>
-          <g class="blush" fill="#ff9eb4" opacity=".85"><ellipse cx="41" cy="65" rx="3.6" ry="2.2"/><ellipse cx="79" cy="65" rx="3.6" ry="2.2"/></g>
-          <path class="mouth-idle" d="M53 71 q7 3 14 0" stroke="#96504a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path class="mouth-happy" d="M49 68 Q60 82 71 68 Z" fill="#6e2a33"/>
-          <path class="mouth-sad" d="M52 74 q8 -6 16 0" stroke="#96504a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path class="sweat" d="M90 41 c3.4 5 3.4 8.4 0 9.6 c-3.4 -1.2 -3.4 -4.6 0 -9.6 Z" fill="#8fd8ff"/>
-          <g class="arm arm-l"><path d="M36 112 C25 116 19 129 22 140 C27 143 35 139 38 128 Z" fill="#2f6f5e"/><circle cx="24.5" cy="138" r="5.2" fill="#f2c49c"/></g>
-          <g class="arm arm-r"><path d="M84 112 C95 116 101 129 98 140 C93 143 85 139 82 128 Z" fill="#2f6f5e"/><circle cx="95.5" cy="138" r="5.2" fill="#f2c49c"/></g>
-        </svg>
-        <div class="name-tag">Eren</div>
-      </div>
+      <div class="name-tag eren">Eren</div>
     </div>
     <div class="board">
       <div class="q-text" id="qText"></div>
@@ -392,6 +319,7 @@ label.fld{display:block;text-align:left;font-family:'Baloo 2';font-weight:700;fo
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -539,7 +467,7 @@ $("startBtn").addEventListener("click", ()=>{
   movePlane(0.002);
 });
 
-/* ---------- EREN & MIKASA REACTIONS ---------- */
+/* ---------- EREN & MIKASA 3D (three.js) + REACTIONS ---------- */
 const CORRECT_LINES = [
   "🤗 Mikasa hugs Eren tight!",
   "💕 Mikasa: “That’s my love!”",
@@ -556,38 +484,286 @@ const WRONG_LINES = [
 ];
 const pickLine = arr => arr[Math.floor(Math.random() * arr.length)];
 let reactTimer = null;
+
+const stage3d = (function initStage3D(){
+  const canvas = document.getElementById('stageCanvas');
+  const stage = document.getElementById('stage');
+  if (!canvas || typeof THREE === 'undefined') { if (stage) stage.classList.add('no3d'); return null; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true }); }
+  catch (e) { stage.classList.add('no3d'); return null; }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 3, 0.1, 60);
+  camera.position.set(0, 1.32, 4.6);
+  camera.lookAt(0, 0.94, 0);
+
+  scene.add(new THREE.HemisphereLight(0xfff2dd, 0x4a4466, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(2.5, 4, 3.5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x8fb4ff, 0.45); rim.position.set(-3, 2, -2); scene.add(rim);
+
+  const MAT = (c, opts) => new THREE.MeshStandardMaterial(Object.assign({ color:c, roughness:.75, metalness:.05 }, opts || {}));
+
+  function makeHeart(){
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0.34);
+    shape.bezierCurveTo(0.0, 0.5, -0.32, 0.55, -0.4, 0.22);
+    shape.bezierCurveTo(-0.5, -0.02, -0.2, -0.22, 0, -0.38);
+    shape.bezierCurveTo(0.2, -0.22, 0.5, -0.02, 0.4, 0.22);
+    shape.bezierCurveTo(0.32, 0.55, 0.0, 0.5, 0, 0.34);
+    return new THREE.ShapeGeometry(shape);
+  }
+
+  function makeChar(cfg){
+    const root = new THREE.Group();
+    const skin = MAT(cfg.skin), jacket = MAT(cfg.jacket), pantsM = MAT(cfg.pants), hairM = MAT(cfg.hair, { roughness:.55 });
+    // legs + boots
+    const legGeo = new THREE.CylinderGeometry(0.085, 0.095, 0.42, 10);
+    [-1, 1].forEach(s => {
+      const leg = new THREE.Mesh(legGeo, pantsM); leg.position.set(0.13 * s, 0.21, 0); root.add(leg);
+      const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.12, 0.12, 10), MAT(0x2a211c, { roughness:.85 }));
+      boot.position.set(0.13 * s, 0.055, 0.02); root.add(boot);
+    });
+    // torso (jacket), belt
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.285, 0.62, 16), jacket); torso.position.y = 0.72; root.add(torso);
+    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.262, 0.262, 0.09, 16), MAT(0x3d2c1e, { roughness:.8 })); belt.position.y = 0.475; root.add(belt);
+    // harness straps (AoT nod)
+    const strapGeo = new THREE.BoxGeometry(0.055, 0.34, 0.022);
+    [-1, 1].forEach(s => {
+      const st = new THREE.Mesh(strapGeo, MAT(0x6b4f33, { roughness:.65 }));
+      st.position.set(0.085 * s, 0.78, 0.225); st.rotation.z = s * 0.5; root.add(st);
+    });
+    if (cfg.scarf){
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.075, 10, 22), MAT(cfg.scarf, { roughness:.9 }));
+      scarf.position.y = 1.03; scarf.rotation.x = Math.PI / 2.12; root.add(scarf);
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.36, 0.05), MAT(cfg.scarf, { roughness:.9 }));
+      tail.position.set(0.14, 0.8, 0.235); tail.rotation.z = -0.12; tail.rotation.x = 0.08; root.add(tail);
+    } else {
+      const tie = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.22, 8), MAT(0xf3ede0, { roughness:.6 }));
+      tie.position.set(0, 0.92, 0.245); tie.rotation.x = Math.PI; root.add(tie);
+    }
+    // neck
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.16, 12), skin); neck.position.y = 1.06; root.add(neck);
+    // head group
+    const head = new THREE.Group(); head.position.y = 1.32; root.add(head);
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 16), skin); skull.scale.set(1, 0.98, 0.95); head.add(skull);
+    [-1, 1].forEach(s => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), skin);
+      ear.position.set(0.26 * s, 0, 0); head.add(ear);
+    });
+    if (cfg.style === 'mikasa'){
+      const back = new THREE.Mesh(new THREE.SphereGeometry(0.295, 18, 14), hairM);
+      back.scale.set(1.03, 1.0, 0.95); back.position.set(0, 0.045, -0.08); head.add(back);
+      const longBack = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.13, 0.62, 12), hairM);
+      longBack.position.set(0, -0.32, -0.15); head.add(longBack);
+      [-1, 1].forEach(s => {
+        const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.034, 0.52, 8), hairM);
+        lock.position.set(0.225 * s, -0.17, 0.075); lock.rotation.z = s * -0.07; head.add(lock);
+      });
+      const bangs = new THREE.Mesh(new THREE.CylinderGeometry(0.272, 0.245, 0.14, 18, 1, true, Math.PI * 0.16, Math.PI * 0.68), hairM);
+      bangs.position.set(0, 0.16, 0.06); bangs.rotation.x = 0.34; head.add(bangs);
+    } else {
+      const spikeGeo = new THREE.ConeGeometry(0.082, 0.23, 6);
+      const spikes = [
+        [0, 0.27, 0.12, 0], [-0.13, 0.24, 0.09, 0.42], [0.13, 0.24, 0.09, -0.42],
+        [-0.23, 0.18, 0.02, 0.72], [0.23, 0.18, 0.02, -0.72],
+        [0, 0.29, -0.04, 0], [-0.1, 0.28, -0.09, 0.32], [0.1, 0.28, -0.09, -0.32]
+      ];
+      spikes.forEach(([x, y, z, rz]) => {
+        const sp = new THREE.Mesh(spikeGeo, hairM);
+        sp.position.set(x, y, z); sp.rotation.z = rz; sp.rotation.x = -0.18; head.add(sp);
+      });
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.272, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), hairM);
+      cap.position.set(0, 0.02, -0.01); head.add(cap);
+    }
+    const face = new THREE.Group(); head.add(face);
+    // open eyes
+    const eyeOpenG = new THREE.Group();
+    [-1, 1].forEach(s => {
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), MAT(0x241a12, { roughness:.3 }));
+      e.position.set(0.115 * s, 0.01, 0.235); e.scale.z = 0.55; eyeOpenG.add(e);
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.011, 6, 6), MAT(0xffffff, { emissive:0xffffff, emissiveIntensity:.7 }));
+      glint.position.set(0.115 * s + 0.012, 0.024, 0.253); eyeOpenG.add(glint);
+    });
+    face.add(eyeOpenG);
+    // happy arc eyes
+    const eyeHappyG = new THREE.Group();
+    const arcGeo = new THREE.TorusGeometry(0.046, 0.016, 6, 12, Math.PI);
+    [-1, 1].forEach(s => {
+      const a = new THREE.Mesh(arcGeo, MAT(0x241a12, { roughness:.45 }));
+      a.position.set(0.115 * s, 0.02, 0.238); eyeHappyG.add(a);
+    });
+    face.add(eyeHappyG);
+    // brows
+    const browGeo = new THREE.BoxGeometry(0.085, 0.018, 0.012);
+    const browL = new THREE.Mesh(browGeo, hairM); browL.position.set(-0.115, 0.095, 0.245); face.add(browL);
+    const browR = new THREE.Mesh(browGeo, hairM); browR.position.set(0.115, 0.095, 0.245); face.add(browR);
+    // mouths
+    const mouthIdle = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.016, 0.012), MAT(0x8a4a3f, { roughness:.7 }));
+    mouthIdle.position.set(0, -0.115, 0.252); face.add(mouthIdle);
+    const mouthHappy = new THREE.Mesh(new THREE.TorusGeometry(0.063, 0.02, 6, 16, Math.PI), MAT(0x5e2620, { roughness:.55 }));
+    mouthHappy.position.set(0, -0.092, 0.248); mouthHappy.rotation.z = Math.PI; face.add(mouthHappy);
+    const mouthSad = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.017, 6, 12, Math.PI), MAT(0x8a4a3f, { roughness:.7 }));
+    mouthSad.position.set(0, -0.155, 0.248); face.add(mouthSad);
+    // blush
+    const blushG = new THREE.Group();
+    [-1, 1].forEach(s => {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 8), MAT(0xff9eb4, { emissive:0xff7d9c, emissiveIntensity:.35 }));
+      b.position.set(0.168 * s, -0.078, 0.215); b.scale.set(1, 0.6, 0.4); blushG.add(b);
+    });
+    face.add(blushG);
+    // arms (pivot at shoulder)
+    function makeArm(side){
+      const pivot = new THREE.Group(); pivot.position.set(0.30 * side, 0.92, 0);
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.08, 0.46, 10), jacket); arm.position.y = -0.21; pivot.add(arm);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), skin); hand.position.y = -0.47; pivot.add(hand);
+      pivot.rotation.z = side * 0.18;
+      root.add(pivot); return pivot;
+    }
+    const armL = makeArm(-1), armR = makeArm(1);
+    root.position.x = cfg.x;
+    root.position.y = cfg.y || 0;
+    root.scale.setScalar(cfg.scale || 1.45);
+    scene.add(root);
+    return {
+      root, head, eyeOpen: eyeOpenG, eyeHappy: eyeHappyG,
+      mouthIdle, mouthHappy, mouthSad, browL, browR, blush: blushG,
+      armL, armR, phase: cfg.phase || 0, baseX: cfg.x,
+      armLT: -0.18, armRT: 0.18, headTX: 0, headTiltZ: 0
+    };
+  }
+
+  const mikasa = makeChar({
+    style:'mikasa', skin:0xf6c9a0, jacket:0x3d5a4a, pants:0x4a3d3a, hair:0x221d26,
+    scarf:0xb0303c, x:-1.28, phase:0.0
+  });
+  const eren = makeChar({
+    style:'eren', skin:0xf2c49c, jacket:0x4a4636, pants:0x3a3a40, hair:0x33231a,
+    x:1.28, phase:2.1
+  });
+
+  // celebration hearts
+  const heartGeo = makeHeart();
+  const hearts = [];
+  const heartMat = new THREE.MeshBasicMaterial({ color:0xff8fb1, transparent:true, side:THREE.DoubleSide });
+  const heartMat2 = new THREE.MeshBasicMaterial({ color:0xffd76a, transparent:true, side:THREE.DoubleSide });
+
+  function spawnHearts(){
+    const colors = [heartMat, heartMat2];
+    for (let i = 0; i < 12; i++){
+      const m = new THREE.Mesh(heartGeo, colors[i % 2].clone());
+      m.position.set((Math.random() - 0.5) * 0.5, 1.75 + Math.random() * 0.2, 0.1);
+      m.scale.setScalar(0.5 + Math.random() * 0.35);
+      m.rotation.set((Math.random()-0.5)*0.6, (Math.random()-0.5)*0.6, Math.random()*Math.PI*2);
+      scene.add(m);
+      hearts.push({ mesh:m, born:performance.now(), life:1300 + Math.random()*500,
+        vx:(Math.random()-0.5)*0.9, vy:1.5 + Math.random()*1.1, vz:0.15 });
+    }
+  }
+  function updateHearts(){
+    const now = performance.now();
+    for (let i = hearts.length - 1; i >= 0; i--){
+      const h = hearts[i];
+      const age = now - h.born;
+      if (age > h.life){ scene.remove(h.mesh); h.mesh.material.dispose(); hearts.splice(i, 1); continue; }
+      const k = age / h.life;
+      h.mesh.position.x += h.vx * 0.016;
+      h.mesh.position.y += h.vy * 0.016 - k * 0.02;
+      h.mesh.position.z += h.vz * 0.016;
+      h.mesh.rotation.y += 0.035;
+      h.mesh.material.opacity = 1 - k * 0.85;
+      h.mesh.scale.setScalar(Math.max(0.05, (h.mesh.scale.x) * (1 - 0.25 * k)));
+    }
+  }
+
+  let reactState = { type:null, start:0 };
+
+  function setMood(c, mood){
+    const happy = mood === 'happy', sad = mood === 'sad';
+    c.eyeOpen.visible = !happy;
+    c.eyeHappy.visible = happy;
+    c.mouthIdle.visible = mood === 'idle';
+    c.mouthHappy.visible = happy;
+    c.mouthSad.visible = sad;
+    c.blush.visible = happy;
+    c.browL.rotation.z = sad ? 0.34 : 0;
+    c.browR.rotation.z = sad ? -0.34 : 0;
+    c.headTX = sad ? 0.24 : 0;
+    c.armLT = sad ? 0.05 : (happy ? -2.2 : -0.18);
+    c.armRT = sad ? -0.05 : (happy ? 2.2 : 0.18);
+  }
+
+  function updateResize(){
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', updateResize);
+  updateResize();
+  if (typeof ResizeObserver !== 'undefined'){
+    new ResizeObserver(() => updateResize()).observe(canvas);
+  }
+
+  const clock = new THREE.Clock();
+  (function tick(){
+    requestAnimationFrame(tick);
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    const t = clock.getElapsedTime();
+    [mikasa, eren].forEach(c => {
+      const bob = Math.sin(t * 1.8 + c.phase) * 0.032;
+      let jump = 0, lean = 0;
+      if (reactState.type === 'happy'){
+        const el = performance.now() - reactState.start;
+        const decay = Math.max(0, 1 - el / 1800);
+        jump = Math.max(0, Math.sin(el * 0.0105)) * 0.30 * decay;
+        lean = c.baseX < 0 ? 0.16 * decay : -0.16 * decay;
+      } else if (reactState.type === 'sad'){
+        const el = performance.now() - reactState.start;
+        const decay = Math.max(0, 1 - el / 1800);
+        lean = c.baseX < 0 ? -0.07 * decay : 0.07 * decay;
+      }
+      c.root.position.y = bob + jump;
+      c.root.position.x = c.baseX + lean;
+      c.armL.rotation.z += (c.armLT - c.armL.rotation.z) * 0.16;
+      c.armR.rotation.z += (c.armRT - c.armR.rotation.z) * 0.16;
+      c.head.rotation.x += (c.headTX - c.head.rotation.x) * 0.14;
+      c.head.rotation.z = reactState.type === 'happy' ? Math.sin(t * 9 + c.phase) * 0.07 : 0;
+    });
+    updateHearts();
+    renderer.render(scene, camera);
+  })();
+
+  return {
+    react(kind){
+      reactState = { type: kind, start: performance.now() };
+      setMood(mikasa, kind === 'correct' ? 'happy' : 'sad');
+      setMood(eren, kind === 'correct' ? 'happy' : 'sad');
+      if (kind === 'correct') spawnHearts();
+      setTimeout(() => {
+        reactState = { type:null, start:0 };
+        setMood(mikasa, 'idle'); setMood(eren, 'idle');
+      }, 1800);
+    }
+  };
+})();
+
 function react(kind){
-  const m = $("charMikasa"), e = $("charEren");
-  if (!m || !e) return;
-  const cls = kind === "correct" ? "react-happy" : "react-sad";
-  [m, e].forEach(c => { c.classList.remove("react-happy", "react-sad"); void c.offsetWidth; c.classList.add(cls); });
   const bubble = $("reactionBubble");
-  bubble.textContent = pickLine(kind === "correct" ? CORRECT_LINES : WRONG_LINES);
-  bubble.className = "reaction-bubble show " + (kind === "correct" ? "good" : "bad");
-  if (kind === "correct") spawnBurst();
+  if (bubble){
+    bubble.textContent = pickLine(kind === "correct" ? CORRECT_LINES : WRONG_LINES);
+    bubble.className = "reaction-bubble show " + (kind === "correct" ? "good" : "bad");
+  }
+  const stage = $("stage");
+  if (stage) stage.className = "stage react-" + (kind === "correct" ? "happy" : "sad");
+  if (stage3d) stage3d.react(kind);
   clearTimeout(reactTimer);
   reactTimer = setTimeout(clearReactions, 1750);
 }
 function clearReactions(){
-  ["charMikasa", "charEren"].forEach(id => { const el = $(id); if (el) el.classList.remove("react-happy", "react-sad"); });
-  const b = $("reactionBubble"); if (b) b.className = "reaction-bubble";
-  const burst = $("burst"); if (burst) burst.innerHTML = "";
-}
-function spawnBurst(){
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
-  const box = $("burst"); if (!box) return;
-  box.innerHTML = "";
-  const emojis = ["❤️","💕","💗","💖","✨"];
-  for (let i = 0; i < 12; i++){
-    const s = document.createElement("span");
-    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    s.style.setProperty("--bx", ((Math.random() * 2 - 1) * 90).toFixed(0) + "px");
-    s.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
-    s.style.fontSize = (13 + Math.random() * 12).toFixed(0) + "px";
-    box.appendChild(s);
-  }
-  setTimeout(()=>{ box.innerHTML = ""; }, 1500);
+  const bubble = $("reactionBubble"); if (bubble) bubble.className = "reaction-bubble";
+  const stage = $("stage"); if (stage) stage.className = "stage";
 }
 
 /* ---------- QUIZ ---------- */
